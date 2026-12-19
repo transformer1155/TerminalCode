@@ -1,0 +1,786 @@
+    Checking terminal-code v0.1.0 (E:\DevingApps\TerminalCode)
+warning: variable `depth` is assigned to, but never used
+   --> src\contracts.rs:299:9
+    |
+299 |     let mut depth = 0i32;
+    |         ^^^^^^^^^
+    |
+    = note: consider using `_depth` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `depth` is never read
+   --> src\contracts.rs:374:13
+    |
+369 |             depth += 1;
+    |             ---------- `depth` is overwritten here before the previous value is read
+...
+374 |             depth -= 1;
+    |             ^^^^^^^^^^ this value is reassigned later and never used
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `depth` is never read
+   --> src\contracts.rs:369:13
+    |
+369 |             depth += 1;
+    |             ^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: constant `MAX_TOOL_ROUNDS` is never used
+  --> src\agent.rs:30:11
+   |
+30 | pub const MAX_TOOL_ROUNDS: u32 = 8;
+   |           ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `TOOL_RESULT_LIMIT` is never used
+  --> src\agent.rs:32:7
+   |
+32 | const TOOL_RESULT_LIMIT: usize = 16_000;
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: function `tool_result_limit` is never used
+  --> src\agent.rs:35:8
+   |
+35 | pub fn tool_result_limit() -> usize {
+   |        ^^^^^^^^^^^^^^^^^
+
+warning: variant `Error` is never constructed
+  --> src\agent.rs:99:5
+   |
+95 | pub enum AgentState {
+   |          ---------- variant in this enum
+...
+99 |     Error(String),
+   |     ^^^^^
+   |
+   = note: `AgentState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `rx_mut`, `with_borrowed_profile`, `tool_rounds`, `max_tool_rounds`, and `poll_raw` are never used
+   --> src\agent.rs:169:12
+    |
+150 | impl Agent {
+    | ---------- associated items in this implementation
+...
+169 |     pub fn rx_mut(&mut self) -> &mut Option<Receiver<Result<Option<Value>, String>>> {
+    |            ^^^^^^
+...
+174 |     pub fn with_borrowed_profile(profile: &ApiProfile) -> Self {
+    |            ^^^^^^^^^^^^^^^^^^^^^
+...
+710 |     pub fn tool_rounds(&self) -> u32 {
+    |            ^^^^^^^^^^^
+...
+714 |     pub fn max_tool_rounds(&self) -> u32 {
+    |            ^^^^^^^^^^^^^^^
+...
+727 |     pub fn poll_raw(&mut self) -> Option<Result<Option<Value>, String>> {
+    |            ^^^^^^^^
+
+warning: fields `markdown_selection` and `markdown_rendered` are never read
+  --> src\app.rs:37:9
+   |
+32 | pub struct Tab {
+   |            --- fields in this struct
+...
+37 |     pub markdown_selection: Option<((usize, usize), (usize, usize))>,
+   |         ^^^^^^^^^^^^^^^^^^
+38 |     pub markdown_rendered: Vec<String>,
+   |         ^^^^^^^^^^^^^^^^^
+   |
+   = note: `Tab` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: variant `ConfirmDelete` is never constructed
+  --> src\app.rs:61:5
+   |
+56 | pub enum DialogKind {
+   |          ---------- variant in this enum
+...
+61 |     ConfirmDelete,
+   |     ^^^^^^^^^^^^^
+   |
+   = note: `DialogKind` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `last_tree_click` and `agent_term_size` are never read
+   --> src\app.rs:233:9
+    |
+184 | pub struct App {
+    |            --- fields in this struct
+...
+233 |     pub last_tree_click: Option<(Instant, usize)>,
+    |         ^^^^^^^^^^^^^^^
+...
+261 |     pub agent_term_size: (u16, u16),
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `App` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: methods `push_tab`, `new_folder`, `menu_bar_index`, `ensure_project_words`, `image_view`, and `spawn_system_terminal` are never used
+    --> src\app.rs:698:12
+     |
+ 287 | impl App {
+     | -------- methods in this implementation
+...
+ 698 |     pub fn push_tab(&mut self, tab: Tab) {
+     |            ^^^^^^^^
+...
+1103 |     pub fn new_folder(&mut self) {
+     |            ^^^^^^^^^^
+...
+2802 |     fn menu_bar_index(&self, x: f32) -> Option<usize> {
+     |        ^^^^^^^^^^^^^^
+...
+2940 |     pub fn ensure_project_words(&mut self) {
+     |            ^^^^^^^^^^^^^^^^^^^^
+...
+3102 |     pub fn image_view(&self) -> Option<&crate::image_view::ImageView> {
+     |            ^^^^^^^^^^
+...
+3257 |     pub fn spawn_system_terminal(&self, dir: &Path) -> std::io::Result<()> {
+     |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `env` is never read
+    --> src\app.rs:3312:9
+     |
+3309 | pub struct RunSpec {
+     |            ------- field in this struct
+...
+3312 |     pub env: Vec<(String, String)>,
+     |         ^^^
+     |
+     = note: `RunSpec` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `cargo_root` is never used
+    --> src\app.rs:3561:8
+     |
+3561 | pub fn cargo_root(path: &Path) -> Option<PathBuf> {
+     |        ^^^^^^^^^^
+
+warning: function `relaunch_as_admin` is never used
+    --> src\app.rs:3597:8
+     |
+3597 | pub fn relaunch_as_admin() -> Result<bool, String> {
+     |        ^^^^^^^^^^^^^^^^^
+
+warning: function `system_terminal_invocation` is never used
+    --> src\app.rs:3654:4
+     |
+3654 | fn system_terminal_invocation() -> &'static [&'static str] {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `fallback_terminal` is never used
+    --> src\app.rs:3661:4
+     |
+3661 | fn fallback_terminal(dir: &Path) -> std::io::Result<()> {
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: function `ShellExecuteW` is never used
+    --> src\app.rs:3602:12
+     |
+3602 |         fn ShellExecuteW(
+     |            ^^^^^^^^^^^^^
+
+warning: variants `RefreshTree` and `TreeActivate` are never constructed
+  --> src\commands.rs:79:5
+   |
+34 | pub enum Command {
+   |          ------- variants in this enum
+...
+79 |     RefreshTree,
+   |     ^^^^^^^^^^^
+80 |     TreeActivate,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `Command` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `editor_context_items` is never used
+   --> src\commands.rs:493:8
+    |
+493 | pub fn editor_context_items(has_selection: bool) -> Vec<crate::types::MenuItemInfo> {
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `tree_context_items` is never used
+   --> src\commands.rs:507:8
+    |
+507 | pub fn tree_context_items() -> Vec<crate::types::MenuItemInfo> {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `Completion` is never constructed
+  --> src\completion.rs:14:12
+   |
+14 | pub struct Completion {
+   |            ^^^^^^^^^^
+
+warning: methods `selected_item`, `move_up`, `move_down`, and `ensure_visible` are never used
+  --> src\completion.rs:25:12
+   |
+24 | impl Completion {
+   | --------------- methods in this implementation
+25 |     pub fn selected_item(&self) -> Option<&String> {
+   |            ^^^^^^^^^^^^^
+...
+29 |     pub fn move_up(&mut self) {
+   |            ^^^^^^^
+...
+38 |     pub fn move_down(&mut self) {
+   |            ^^^^^^^^^
+...
+45 |     pub fn ensure_visible(&mut self, visible: usize) {
+   |            ^^^^^^^^^^^^^^
+
+warning: function `words_in_rope` is never used
+  --> src\completion.rs:69:8
+   |
+69 | pub fn words_in_rope(rope: &Rope) -> Vec<String> {
+   |        ^^^^^^^^^^^^^
+
+warning: function `words_in_text` is never used
+  --> src\completion.rs:94:8
+   |
+94 | pub fn words_in_text(text: &str) -> Vec<String> {
+   |        ^^^^^^^^^^^^^
+
+warning: function `language_symbols` is never used
+   --> src\completion.rs:114:8
+    |
+114 | pub fn language_symbols(language: Language) -> &'static [&'static str] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `score` is never used
+   --> src\completion.rs:533:4
+    |
+533 | fn score(candidate: &str, lower_prefix: &str) -> Option<i32> {
+    |    ^^^^^
+
+warning: function `build_candidates` is never used
+   --> src\completion.rs:568:8
+    |
+568 | pub fn build_candidates(
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `d_agent_backend_default` is never used
+   --> src\config.rs:256:4
+    |
+256 | fn d_agent_backend_default() -> String {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `hash` is never used
+  --> src\contracts.rs:64:12
+   |
+62 | impl Contract {
+   | ------------- method in this implementation
+63 |     /// Stable fingerprint over the ordered signatures.
+64 |     pub fn hash(&self) -> u64 {
+   |            ^^^^
+
+warning: function `extract_for_path` is never used
+   --> src\contracts.rs:102:8
+    |
+102 | pub fn extract_for_path(path: &Path, source: &str) -> Contract {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `find_keyword` is never used
+   --> src\contracts.rs:490:4
+    |
+490 | fn find_keyword(region: &str, kind: SigKind) -> Option<usize> {
+    |    ^^^^^^^^^^^^
+
+warning: function `contains_word_before` is never used
+   --> src\contracts.rs:515:4
+    |
+515 | fn contains_word_before(region: &str, word: &str) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: variants `Pause` and `StepInto` are never constructed
+  --> src\debug.rs:48:5
+   |
+44 | pub enum DebugButton {
+   |          ----------- variants in this enum
+...
+48 |     Pause,
+   |     ^^^^^
+...
+52 |     StepInto,
+   |     ^^^^^^^^
+   |
+   = note: `DebugButton` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `0` and `1` are never read
+  --> src\debug.rs:58:9
+   |
+58 |     Out(OutputKind, String),
+   |     --- ^^^^^^^^^^  ^^^^^^
+   |     |
+   |     fields in this variant
+   |
+help: consider changing the fields to be of unit type to suppress this warning while preserving the field numbering, or remove the fields
+   |
+58 -     Out(OutputKind, String),
+58 +     Out((), ()),
+   |
+
+warning: multiple variants are never constructed
+  --> src\debug.rs:59:5
+   |
+57 | pub enum DebugMsg {
+   |          -------- variants in this enum
+58 |     Out(OutputKind, String),
+59 |     Paused(Option<usize>),
+   |     ^^^^^^
+60 |     Exited(Option<i32>),
+   |     ^^^^^^
+61 |     Pause,
+62 |     StepInto,
+   |     ^^^^^^^^
+...
+68 |     Output(String),
+   |     ^^^^^^
+69 |     Breakpoint { path: std::path::PathBuf, line: usize },
+   |     ^^^^^^^^^^
+70 |     Status(DebugStatus),
+   |     ^^^^^^
+71 |     Stopped,
+   |     ^^^^^^^
+
+warning: methods `clear`, `start_python`, `write_stdin`, `send_pdb`, `stop`, and `poll` are never used
+   --> src\debug.rs:132:12
+    |
+ 89 | impl DebugSession {
+    | ----------------- methods in this implementation
+...
+132 |     pub fn clear(&mut self) {
+    |            ^^^^^
+...
+210 |     pub fn start_python(
+    |            ^^^^^^^^^^^^
+...
+260 |     fn write_stdin(&mut self, command: &str) -> std::io::Result<()> {
+    |        ^^^^^^^^^^^
+...
+270 |     pub fn send_pdb(&mut self, command: &str) {
+    |            ^^^^^^^^
+...
+282 |     pub fn stop(&mut self) {
+    |            ^^^^
+...
+303 |     pub fn poll(&mut self) -> Vec<DebugMsg> {
+    |            ^^^^
+
+warning: function `spawn_pdb_pump` is never used
+   --> src\debug.rs:356:4
+    |
+356 | fn spawn_pdb_pump<R: Read + Send + 'static>(mut reader: R, tx: Sender<DebugMsg>) {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `parse_location` is never used
+   --> src\debug.rs:397:4
+    |
+397 | fn parse_location(line: &str) -> Option<usize> {
+    |    ^^^^^^^^^^^^^^
+
+warning: variant `Shutdown` is never constructed
+  --> src\elevate.rs:48:5
+   |
+45 | pub enum ElevateCmd {
+   |          ---------- variant in this enum
+...
+48 |     Shutdown,
+   |     ^^^^^^^^
+   |
+   = note: `ElevateCmd` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: methods `scroll_vertical` and `replace_chars` are never used
+   --> src\editor.rs:538:12
+    |
+ 54 | impl Editor {
+    | ----------- methods in this implementation
+...
+538 |     pub fn scroll_vertical(&mut self, delta: isize, viewport: usize) {
+    |            ^^^^^^^^^^^^^^^
+...
+567 |     pub fn replace_chars(&mut self, line: usize, start: usize, end: usize, text: &str) {
+    |            ^^^^^^^^^^^^^
+
+warning: methods `scroll_up` and `scroll_down` are never used
+   --> src\file_tree.rs:105:12
+    |
+ 30 | impl FileTree {
+    | ------------- methods in this implementation
+...
+105 |     pub fn scroll_up(&mut self, lines: usize) {
+    |            ^^^^^^^^^
+...
+109 |     pub fn scroll_down(&mut self, lines: usize) {
+    |            ^^^^^^^^^^^
+
+warning: field `path` is never read
+  --> src\image_view.rs:14:9
+   |
+13 | pub struct ImageView {
+   |            --------- field in this struct
+14 |     pub path: PathBuf,
+   |         ^^^^
+   |
+   = note: `ImageView` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `zoom_in`, `zoom_out`, and `reset_zoom` are never used
+  --> src\image_view.rs:40:12
+   |
+29 | impl ImageView {
+   | -------------- methods in this implementation
+...
+40 |     pub fn zoom_in(&mut self) {
+   |            ^^^^^^^
+...
+45 |     pub fn zoom_out(&mut self) {
+   |            ^^^^^^^^
+...
+50 |     pub fn reset_zoom(&mut self) {
+   |            ^^^^^^^^^^
+
+warning: function `uri_to_path` is never used
+   --> src\lsp.rs:404:8
+    |
+404 | pub fn uri_to_path(uri: &str) -> PathBuf {
+    |        ^^^^^^^^^^^
+
+warning: variants `UnknownDependency` and `Cycle` are never constructed
+  --> src\orchestrator.rs:57:5
+   |
+56 | pub enum GraphError {
+   |          ---------- variants in this enum
+57 |     UnknownDependency(String),
+   |     ^^^^^^^^^^^^^^^^^
+58 |     Cycle(Vec<String>),
+   |     ^^^^^
+   |
+   = note: `GraphError` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `topo_levels` is never used
+  --> src\orchestrator.rs:82:12
+   |
+61 | impl TaskGraph {
+   | -------------- method in this implementation
+...
+82 |     pub fn topo_levels(&self) -> Result<Vec<Vec<String>>, GraphError> {
+   |            ^^^^^^^^^^^
+
+warning: field `summary` is never read
+   --> src\orchestrator.rs:169:9
+    |
+166 | pub struct WorkerProposal {
+    |            -------------- field in this struct
+...
+169 |     pub summary: String,
+    |         ^^^^^^^
+    |
+    = note: `WorkerProposal` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+   --> src\orchestrator.rs:175:12
+    |
+175 |     Failed(String),
+    |     ------ ^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `WorkerOutcome` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+175 -     Failed(String),
+175 +     Failed(()),
+    |
+
+warning: field `workspace` is never read
+   --> src\orchestrator.rs:193:9
+    |
+190 | pub struct Orchestrator {
+    |            ------------ field in this struct
+...
+193 |     pub workspace: PathBuf,
+    |         ^^^^^^^^^
+    |
+    = note: `Orchestrator` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: method `validate` is never used
+   --> src\orchestrator.rs:205:12
+    |
+203 | impl Orchestrator {
+    | ----------------- method in this implementation
+204 |     /// Validate the graph and role references before spending tokens.
+205 |     pub fn validate(&self) -> Result<(), String> {
+    |            ^^^^^^^^
+
+warning: variant `Running` is never constructed
+   --> src\orchestrator.rs:382:5
+    |
+380 | pub enum NodeStatus {
+    |          ---------- variant in this enum
+381 |     Pending,
+382 |     Running,
+    |     ^^^^^^^
+    |
+    = note: `NodeStatus` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `tasks` is never read
+   --> src\orchestrator.rs:415:15
+    |
+415 |     Started { tasks: usize },
+    |     -------   ^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `FactoryEvent` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated function `from_graph` is never used
+   --> src\orchestrator.rs:427:12
+    |
+426 | impl FactoryBoard {
+    | ----------------- associated function in this implementation
+427 |     pub fn from_graph(goal: &str, graph: &TaskGraph) -> Self {
+    |            ^^^^^^^^^^
+
+warning: function `is_verify_command` is never used
+   --> src\orchestrator.rs:505:8
+    |
+505 | pub fn is_verify_command(program: &str) -> bool {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: variant `LastWriteWins` is never constructed
+   --> src\sandbox.rs:115:5
+    |
+110 | pub enum MergePolicy {
+    |          ----------- variant in this enum
+...
+115 |     LastWriteWins,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `MergePolicy` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `flush` and `discard` are never used
+   --> src\sandbox.rs:169:12
+    |
+126 | impl Vfs {
+    | -------- methods in this implementation
+...
+169 |     pub fn flush(&self, path: &Path) -> std::io::Result<()> {
+    |            ^^^^^
+...
+183 |     pub fn discard(&mut self, path: &Path) {
+    |            ^^^^^^^
+
+warning: fields `placement` and `tool_call_json` are never read
+   --> src\sandbox.rs:191:9
+    |
+190 | pub struct Deferred {
+    |            -------- fields in this struct
+191 |     pub placement: Placement,
+    |         ^^^^^^^^^
+192 |     /// Serialized tool call to re-run after approval (agent backend).
+193 |     pub tool_call_json: Option<serde_json::Value>,
+    |         ^^^^^^^^^^^^^^
+    |
+    = note: `Deferred` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `deferred` is never read
+   --> src\sandbox.rs:207:9
+    |
+203 | pub struct SecurityGate {
+    |            ------------ field in this struct
+...
+207 |     pub deferred: Vec<Deferred>,
+    |         ^^^^^^^^
+    |
+    = note: `SecurityGate` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: method `deny_all` is never used
+   --> src\sandbox.rs:271:12
+    |
+213 | impl SecurityGate {
+    | ----------------- method in this implementation
+...
+271 |     pub fn deny_all(&mut self) -> Vec<Placement> {
+    |            ^^^^^^^^
+
+warning: associated function `from_path` is never used
+  --> src\syntax.rs:55:12
+   |
+54 | impl Language {
+   | ------------- associated function in this implementation
+55 |     pub fn from_path(path: Option<&Path>) -> Self {
+   |            ^^^^^^^^^
+
+warning: struct `TemplateError` is never constructed
+  --> src\template_engine.rs:20:12
+   |
+20 | pub struct TemplateError {
+   |            ^^^^^^^^^^^^^
+
+warning: function `discover` is never used
+  --> src\template_engine.rs:32:8
+   |
+32 | pub fn discover(dir: &Path) -> Option<PathBuf2> {
+   |        ^^^^^^^^
+
+warning: struct `PathBuf2` is never constructed
+  --> src\template_engine.rs:47:12
+   |
+47 | pub struct PathBuf2(pub std::path::PathBuf);
+   |            ^^^^^^^^
+
+warning: function `parse_file` is never used
+  --> src\template_engine.rs:50:8
+   |
+50 | pub fn parse_file(path: &Path) -> Result<Team, TemplateError> {
+   |        ^^^^^^^^^^
+
+warning: function `parse_str` is never used
+  --> src\template_engine.rs:57:8
+   |
+57 | pub fn parse_str(raw: &str) -> Result<Team, TemplateError> {
+   |        ^^^^^^^^^
+
+warning: fields `0` and `1` are never read
+  --> src\terminal.rs:22:12
+   |
+22 |     Resize(u16, u16),
+   |     ------ ^^^  ^^^
+   |     |
+   |     fields in this variant
+   |
+   = note: `TerminalEvent` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+help: consider changing the fields to be of unit type to suppress this warning while preserving the field numbering, or remove the fields
+   |
+22 -     Resize(u16, u16),
+22 +     Resize((), ()),
+   |
+
+warning: field `0` is never read
+  --> src\terminal.rs:23:10
+   |
+23 |     Exit(Option<i32>),
+   |     ---- ^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `TerminalEvent` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+23 -     Exit(Option<i32>),
+23 +     Exit(()),
+   |
+
+warning: method `write_str` is never used
+   --> src\terminal.rs:122:12
+    |
+ 49 | impl EmbeddedTerminal {
+    | --------------------- method in this implementation
+...
+122 |     pub fn write_str(&mut self, text: &str) {
+    |            ^^^^^^^^^
+
+warning: method `next` is never used
+  --> src\theme.rs:19:12
+   |
+18 | impl ThemeName {
+   | -------------- method in this implementation
+19 |     pub fn next(self) -> Self {
+   |            ^^^^
+
+warning: variant `CommandPalette` is never constructed
+  --> src\types.rs:15:5
+   |
+10 | pub enum Focus {
+   |          ----- variant in this enum
+...
+15 |     CommandPalette,
+   |     ^^^^^^^^^^^^^^
+   |
+   = note: `Focus` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `BreakpointGutter`, `Scrollbar`, `Sash`, `StatusMode`, `StatusPos`, and `StatusTheme` are never constructed
+   --> src\types.rs:132:5
+    |
+125 | pub enum HoverTarget {
+    |          ----------- variants in this enum
+...
+132 |     BreakpointGutter,
+    |     ^^^^^^^^^^^^^^^^
+133 |     Scrollbar,
+    |     ^^^^^^^^^
+...
+143 |     Sash(SashKind),
+    |     ^^^^
+...
+153 |     StatusMode,
+    |     ^^^^^^^^^^
+154 |     StatusPos,
+    |     ^^^^^^^^^
+155 |     StatusTheme,
+    |     ^^^^^^^^^^^
+    |
+    = note: `HoverTarget` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `line` is never read
+   --> src\types.rs:171:9
+    |
+167 | pub struct Completion {
+    |            ---------- field in this struct
+...
+171 |     pub line: usize,
+    |         ^^^^
+    |
+    = note: `Completion` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `selected_item` is never used
+   --> src\types.rs:188:12
+    |
+177 | impl Completion {
+    | --------------- method in this implementation
+...
+188 |     pub fn selected_item(&self) -> Option<&String> {
+    |            ^^^^^^^^^^^^^
+
+warning: type alias `SettingField` is never used
+   --> src\types.rs:203:10
+    |
+203 | pub type SettingField = (&'static str, String, bool);
+    |          ^^^^^^^^^^^^
+
+warning: fields `menu_bar` and `file_tree` are never read
+   --> src\types.rs:256:9
+    |
+208 | pub struct LayoutRects {
+    |            ----------- fields in this struct
+...
+256 |     pub menu_bar: Option<ratatui::layout::Rect>,
+    |         ^^^^^^^^
+257 |     pub menu_items: Vec<(ratatui::layout::Rect, Menu)>,
+258 |     pub file_tree: Option<ratatui::layout::Rect>,
+    |         ^^^^^^^^^
+    |
+    = note: `LayoutRects` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: unused `Result` that must be used
+   --> src\orchestrator.rs:613:9
+    |
+613 | /         graph.add(TaskNode {
+614 | |             id,
+615 | |             kind,
+616 | |             target,
+...   |
+620 | |             prompt,
+621 | |         });
+    | |__________^
+    |
+    = note: this `Result` may be an `Err` variant, which should be handled
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+613 |         let _ = graph.add(TaskNode {
+    |         +++++++
+
+warning: `terminal-code` (bin "terminal-code") generated 77 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.64s

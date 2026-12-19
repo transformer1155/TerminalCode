@@ -1,0 +1,11 @@
+   Compiling terminal-code v0.1.0 (E:\DevingApps\TerminalCode)
+warning: unused variable: `err`
+    --> src\app.rs:1463:17
+     |
+1463 |             Err(err) => {
+     |                 ^^^ help: if this is intentional, prefix it with an underscore: `_err`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `terminal-code` (bin "terminal-code") generated 1 warning (run `cargo fix --bin "terminal-code" -p terminal-code` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 30.76s

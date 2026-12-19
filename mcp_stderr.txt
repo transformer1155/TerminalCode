@@ -1,0 +1,2 @@
+[MCP] plugin loaded: example_web_search (2 tools)
+[MCP] plugin loaded: system_monitor (3 tools)

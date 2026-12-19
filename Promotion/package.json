@@ -1,0 +1,16 @@
+{
+  "name": "promotion",
+  "version": "1.0.0",
+  "description": "`terminal-code` 的局域网宣传页，放在 `Promotion/` 目录下。",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}

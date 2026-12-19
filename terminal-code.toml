@@ -1,0 +1,73 @@
+# terminal-code — user configuration
+# Place this file next to the executable, or at ~/.config/terminal-code/config.toml,
+# or at ~/.terminal-code.toml. Missing keys fall back to defaults.
+
+# ---------------------------------------------------------------------------
+# Model / agent API — multi-profile
+# ---------------------------------------------------------------------------
+# Each profile is an OpenAI-compatible or Ollama endpoint with its own key, model, and permissions.
+# The active_profile index (0-based) selects which one to use at startup.
+# The Settings dialog (Ctrl+,) can add/remove/switch profiles at runtime.
+
+[[api_profiles]]
+name = "freellmapi"
+endpoint = "http://127.0.0.1:31415"      # Bare base URL works; auto-expands to /v1/chat/completions
+api_key = "freellmapi-febe1a130869d138e10a6d80ec83e452ef96fbc28e13da34"
+default_model = "glm-4.5-flash"          # Pick one from the /v1/models list after clicking "Fetch"
+# permissions
+api_profiles.0.permissions.allow_read = true
+api_profiles.0.permissions.allow_write = true
+api_profiles.0.permissions.allow_list = true
+api_profiles.0.permissions.allow_shell = false
+api_profiles.0.permissions.allowed_paths = []
+api_profiles.0.permissions.denied_paths = []
+api_profiles.0.permissions.max_tool_rounds = 8
+
+# Example: local Ollama profile (uncomment to use)
+# [[api_profiles]]
+# name = "Ollama local"
+# endpoint = "http://127.0.0.1:11434/api/chat"
+# api_key = ""
+# default_model = "qwen3:4b"
+# api_profiles.1.permissions.allow_read = true
+# api_profiles.1.permissions.allow_write = true
+# api_profiles.1.permissions.allow_list = true
+# api_profiles.1.permissions.allow_shell = false
+
+active_profile = 0  # 0 = first profile above
+
+# ---------------------------------------------------------------------------
+# Appearance
+# ---------------------------------------------------------------------------
+theme = "dark"
+ui_bg = ""
+ui_fg = ""
+ui_accent = ""
+ui_accent_alt = ""
+ui_selection = ""
+ui_panel_bg = ""
+ui_border = ""
+ui_border_focus = ""
+ui_error = ""
+ui_warning = ""
+ui_success = ""
+ui_comment = ""
+ui_keyword = ""
+ui_string = ""
+ui_number = ""
+
+# ---------------------------------------------------------------------------
+# Layout
+# ---------------------------------------------------------------------------
+tab_width = 4
+file_tree_width = 28
+agent_width = 34
+debug_panel_height = 12
+show_hints = true
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+shell_command = "powershell.exe"
+shell_args = "-NoLogo -NoProfile"
+python_command = "python"

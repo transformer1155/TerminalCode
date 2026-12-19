@@ -1,0 +1,7 @@
+sash_tree = 28
+sash_agent = 34
+sash_dock = 12
+tree_visible = true
+agent_visible = true
+dock_visible = true
+expanded_dirs = []

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>terminal-code — 在终端里，写代码</title>
+<meta name="description" content="terminal-code：一个从零实现的终端 IDE。文件树、语法高亮、代码补全、内嵌真实终端（PTY）与内嵌智能体（Agent），全部跑在终端里。纯 Rust / ratatui 构建。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23282c34'/><path d='M2 4l4 4-4 4' stroke='%2361afef' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 12h5' stroke='%2398c379' stroke-width='2' stroke-linecap='round'/></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== Hero ===================== -->
+<header class="hero" id="top">
+  <div class="hero__bg"></div>
+  <nav class="nav wrap">
+    <a class="brand" href="#top">
+      <span class="brand__glyph">❯_</span>
+      <span class="brand__name">terminal-code</span>
+    </a>
+    <div class="nav__links">
+      <a href="#features">特性</a>
+      <a href="#screen">界面</a>
+      <a href="#agent">智能体</a>
+      <a href="#debug">调试</a>
+      <a href="#install">安装</a>
+    </div>
+  </nav>
+
+  <div class="hero__inner wrap">
+    <p class="hero__eyebrow"><span class="dot"></span> 纯 Rust · ratatui · 从零实现</p>
+    <h1 class="hero__title">在<em>终端</em>里，<br/>写完整个项目。</h1>
+    <p class="hero__lead">
+      一个轻量的终端 IDE：文件树、语法高亮、可搜索命令面板、代码补全、
+      <strong>内嵌真实终端（PTY）</strong>与<strong>内嵌智能体（Agent）</strong>——
+      不离开终端，就能完成从编辑到运行调试的全部工作。
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#install">快速上手</a>
+      <a class="btn btn--ghost" href="#features">看看特性 ↓</a>
+    </div>
+    <div class="hero__cmd">
+      <span class="hero__cmd__prompt">$</span>
+      <span class="hero__cmd__text">cargo run -- .</span>
+      <span class="hero__cmd__cursor"></span>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">▼</div>
+</header>
+
+<!-- ===================== 一句话价值 ===================== -->
+<section class="strip wrap">
+  <p class="strip__text">
+    无需图形界面，无需重量级 IDE —— 一个终端，<span class="hl">开箱即用</span>，鼠标键盘全能操作。
+  </p>
+</section>
+
+<!-- ===================== 特性 ===================== -->
+<section id="features" class="section wrap">
+  <p class="section__kicker">Features</p>
+  <h2 class="section__title">一个终端，一套完整工作流</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="card__icon">⊞</div>
+      <h3>完整布局</h3>
+      <p>菜单栏、工具栏、标签栏、左侧文件树、中间编辑区、右侧 Agent 侧栏、底部终端·调试 Dock、状态栏与快捷键提示 —— 一切尽在掌握。</p>
+    </article>
+    <article class="card">
+      <div class="card__icon">✦</div>
+      <h3>语法高亮</h3>
+      <p>Rust / Python / JS / TS / JSON / TOML / Markdown / Shell / C / C++ 词法高亮，跨行块注释、Python 三引号；One Dark 与 Paper 双主题随切。</p>
+    </article>
+    <article class="card">
+      <div class="card__icon">⌘</div>
+      <h3>项目级补全</h3>
+      <p>缓冲区词 + 整个项目源码词 + 语言关键字 + 内置标准库/常用方法，前缀/子串/子序列模糊匹配，最多 400 条；<code>Ctrl+Space</code> 随时触发。</p>
+    </article>
+    <article class="card">
+      <div class="card__icon">◧</div>
+      <h3>三重视图</h3>
+      <p>文本 / <strong>Markdown 预览</strong> / <strong>图片预览</strong>，<code>Ctrl+Shift+V</code> 循环切换。二进制、docx、pdf 等打不开的文件自动交给系统默认程序。</p>
+    </article>
+    <article class="card">
+      <div class="card__icon">⌥</div>
+      <h3>真实内嵌终端</h3>
+      <p>portable-pty 创建真实 PTY（ConPTY），vt100 渲染 ANSI；PowerShell 带 <code>-NoProfile</code> 避免历史文件锁冲突，Ctrl+C / Tab 补全 / 方向键俱全。</p>
+    </article>
+    <article class="card">
+      <div class="card__icon">◨</div>
+      <h3>宽字符就绪</h3>
+      <p>全链路 <code>unicode-width</code>：光标列、点击定位、行号、渲染均按 East Asian Width 计算，中文编辑体验顺滑不串位。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== 界面 ===================== -->
+<section id="screen" class="section screen">
+  <div class="wrap">
+    <p class="section__kicker">The Interface</p>
+    <h2 class="section__title">长这样</h2>
+    <div class="terminal">
+      <div class="terminal__bar">
+        <span class="terminal__dots"><i></i><i></i><i></i></span>
+        <span class="terminal__title">terminal-code — main.rs</span>
+      </div>
+      <div class="terminal__body">
+        <div class="t__gutter">
+          <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+        </div>
+        <div class="t__code">
+          <div><span class="c-key">use</span> ratatui::prelude::<span class="c-type">*</span>;</div>
+          <div>&nbsp;</div>
+          <div><span class="c-key">fn</span> <span class="c-fn">main</span>() {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">let</span> <span class="c-var">app</span> = <span class="c-type">TerminalApp</span>::<span class="c-fn">from_config</span>();</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-var">app</span>.<span class="c-fn">run</span>()</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="c-key">expect</span>(<span class="c-str">"terminal-code exited"</span>);</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="c-key">//</span> <span class="c-cmt">内嵌真实终端 · 内嵌智能体 · 调试控制台</span></div>
+          <div><span class="c-key">//</span> <span class="c-cmt">不离开终端，写完整个项目。</span></div>
+        </div>
+      </div>
+      <div class="terminal__foot">
+        <span class="tf-dock">Terminal</span><span class="tf-dock tf-dock--on">Debug</span>
+        <span class="tf-status">PS E:\terminal-code&gt;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 智能体 ===================== -->
+<section id="agent" class="section split">
+  <div class="wrap">
+    <p class="section__kicker">Built-in Agent</p>
+    <h2 class="section__title">内嵌智能体，随叫随到</h2>
+    <p class="section__sub">
+      侧栏内置聊天，默认接入本地 <strong>Ollama</strong>（<code>qwen3:4b</code>），
+      自动附带当前文件、语言、光标位置与文件内容上下文；<code>Insert</code> 一键把回答插回编辑器。
+    </p>
+    <ul class="check">
+      <li>自动附上文件上下文，无需手动复制粘贴</li>
+      <li>兼容 OpenAI-compatible 接口，自定义 Endpoint / Key / 模型</li>
+      <li>后台请求不阻塞 UI，随时 <code>Clear</code> 重置对话</li>
+      <li>本地模型，数据不出内网，隐私可控</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 调试 ===================== -->
+<section id="debug" class="section split split--alt">
+  <div class="wrap">
+    <p class="section__kicker">Run &amp; Debug</p>
+    <h2 class="section__title">运行与调试，一行不落</h2>
+    <p class="section__sub">
+      <code>F5</code> 直接运行当前文件（Python / Node / Rust / Shell / PowerShell），
+      <code>F6</code> 启动真实 <code>pdb</code> 调试，断点命中高亮当前行。
+    </p>
+    <ul class="check">
+      <li>运行命令用「程序 + 参数数组」启动，路径带空格也不怕二次解析</li>
+      <li>Debug Console 汇总 stdout / stderr，支持滚轮滚动</li>
+      <li>状态实时显示 IDLE / RUNNING / PAUSED / EXITED</li>
+      <li>Continue / Step Over / Step In / Step Out，调试体验完整</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 安装 ===================== -->
+<section id="install" class="section wrap">
+  <p class="section__kicker">Get Started</p>
+  <h2 class="section__title">快速上手</h2>
+  <div class="install">
+    <div class="install__code">
+      <pre><span class="c-cmt"># 克隆项目并进入目录</span>
+git clone &lt;your-repo&gt; &amp;&amp; cd terminal-code
+
+<span class="c-cmt"># 编译（需要 Rust stable）</span>
+cargo build
+
+<span class="c-cmt"># 运行：打开空白缓冲区</span>
+cargo run
+
+<span class="c-cmt"># 打开文件，或以目录作为文件树根</span>
+cargo run -- src\main.rs
+cargo run -- .</pre>
+    </div>
+    <ul class="check install__note">
+      <li>环境：Rust stable（验证 <code>rustc 1.99.1</code>）</li>
+      <li>内嵌终端依赖 Windows ConPTY（Win10 1809+）</li>
+      <li>配置 TOML：主题 / 终端 / Agent / 补全，缺字段自动回退默认值</li>
+      <li>57 个测试通过 · MIT 协议开源</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><span class="brand__glyph">❯_</span> terminal-code — 一个从零实现的终端 IDE</p>
+    <p class="footer__meta">纯 Rust · ratatui · crossterm · ropey 构建 &nbsp;·&nbsp; 局域网宣传页</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

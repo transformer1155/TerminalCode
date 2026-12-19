@@ -1,0 +1,43 @@
+    Updating crates.io index
+ Downgrading arboard v3.7.0 -> v3.2.1
+      Adding block v0.1.6
+      Adding byteorder v1.5.1
+ Downgrading clipboard-win v5.5.0 -> v4.5.0
+      Adding core-foundation v0.9.4
+      Adding core-foundation-sys v0.8.7
+      Adding core-graphics v0.22.3
+      Adding core-graphics-types v0.1.3
+    Removing crunchy v0.2.4
+    Removing dispatch2 v0.3.1
+ Downgrading error-code v3.4.0 -> v2.3.1
+    Removing fax v0.2.7
+      Adding foreign-types v0.3.2
+      Adding foreign-types-shared v0.1.1
+ Downgrading gethostname v1.1.0 -> v0.2.3
+    Removing half v2.7.1
+      Adding image v0.24.9
+      Adding jpeg-decoder v0.3.2
+    Removing linux-raw-sys v0.12.1
+      Adding malloc_buf v0.0.6
+      Adding nix v0.24.3
+      Adding objc v0.2.7
+      Adding objc-foundation v0.1.1
+    Removing objc2 v0.6.5
+    Removing objc2-app-kit v0.3.2
+    Removing objc2-core-foundation v0.3.2
+    Removing objc2-core-graphics v0.3.2
+    Removing objc2-encode v4.1.0
+    Removing objc2-foundation v0.3.2
+    Removing objc2-io-surface v0.3.2
+      Adding objc_id v0.1.1
+    Removing percent-encoding v2.3.2
+      Adding png v0.17.16
+    Removing rustix v1.1.6
+      Adding str-buf v1.0.6
+ Downgrading tiff v0.11.3 -> v0.9.1
+      Adding winapi-wsapoll v0.1.2
+ Downgrading x11rb v0.13.2 -> v0.10.1
+ Downgrading x11rb-protocol v0.13.2 -> v0.10.0
+    Removing zerocopy v0.8.66
+    Removing zerocopy-derive v0.8.66
+note: pass `--verbose` to see 14 unchanged dependencies behind latest

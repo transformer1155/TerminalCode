@@ -1,0 +1,54 @@
+warning: unused import: `crate::syntax::ViewMode`
+ --> src\snippets.rs:4:5
+  |
+4 | use crate::syntax::ViewMode;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `rx`
+   --> src\mcp.rs:122:18
+    |
+122 |         let (tx, rx) = channel::<McpRequest>();
+    |                  ^^ help: if this is intentional, prefix it with an underscore: `_rx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `response_tx`
+   --> src\mcp.rs:123:14
+    |
+123 |         let (response_tx, response_rx) = channel::<McpResponse>();
+    |              ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_response_tx`
+
+warning: unused variable: `response`
+   --> src\mcp.rs:166:31
+    |
+166 |                     if let Ok(response) = serde_json::from_str::<McpResponse>(&line) {
+    |                               ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_response`
+
+warning: unused variable: `rx`
+   --> src\mcp.rs:153:18
+    |
+153 |         let (tx, rx) = channel::<McpRequest>();
+    |                  ^^ help: if this is intentional, prefix it with an underscore: `_rx`
+
+warning: unused variable: `running`
+   --> src\mcp.rs:174:13
+    |
+174 |         let running = self.running.clone();
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_running`
+
+warning: unused variable: `stdin`
+   --> src\mcp.rs:175:13
+    |
+175 |         let stdin = Arc::new(Mutex::new(stdin));
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_stdin`
+
+warning: unused variable: `request_json`
+   --> src\mcp.rs:207:17
+    |
+207 |             let request_json = serde_json::to_string(&request)
+    |                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_request_json`
+
+warning: `terminal-code` (bin "terminal-code") generated 8 warnings (run `cargo fix --bin "terminal-code" -p terminal-code` to apply 8 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s

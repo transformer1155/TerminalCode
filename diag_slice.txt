@@ -1,0 +1,8 @@
+error[E0747]: constant provided when a type was expected
+    --> src\app.rs:1867:28
+     |
+1867 |             let items: Vec<"String"> = text
+     |                            ^^^^^^^^
+
+For more information about this error, try `rustc --explain E0747`.
+error: could not compile `terminal-code` (bin "terminal-code") due to 1 previous error
